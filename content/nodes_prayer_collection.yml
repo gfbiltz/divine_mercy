@@ -1,0 +1,32 @@
+-
+  type: prayer_collection
+  title: 'Divine Mercy Chaplet'
+  status: 1
+  field_prayers:
+    -
+      target_type: node
+      target_label: 'Sign of the Cross'
+    -
+      target_type: node
+      target_label: "St. Faustina's Prayer for Sinners"
+    -
+      target_type: node
+      target_label: 'You Expired, Jesus'
+    -
+      target_type: node
+      target_label: 'O Blood and Water'
+    -
+      target_type: node
+      target_label: 'Our Father'
+    -
+      target_type: node
+      target_label: 'Hail Mary'
+    -
+      target_type: node
+      target_label: "Apostles' Creed"
+    -
+      target_type: node
+      target_label: 'Holy God'
+    -
+      target_type: node
+      target_label: 'Optional Closing Prayer'

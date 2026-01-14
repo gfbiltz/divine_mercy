@@ -1,0 +1,181 @@
+{#
+/**
+ * @file
+ * Template for displaying the Divine Mercy Chaplet.
+ *
+ * Available variables:
+ * - prayers: Array of prayer nodes.
+ * - reflection_sets: Array of reflection set data.
+ * - current_day: Current novena day number.
+ * - settings: Module settings array.
+ */
+#}
+<table class="divine-mercy-chaplet-wrapper">
+<tr>
+<td class="chaplet-spacer-left"></td>
+<td class="chaplet-content-cell">
+<div class="divine-mercy-chaplet" id="divine-mercy-chaplet">
+  <div class="chaplet-header">
+    <p class="chaplet-intro">
+      {{ 'The chaplet was given by Jesus to St. Faustina. Pray it on ordinary rosary beads.'|t }}
+    </p>
+  </div>
+
+  {# Font Size Control #}
+  <div class="divine-mercy-font-size-control" id="font-size-control">
+    <label for="font-size-slider" class="font-size-label">
+      {{ 'Font Size'|t }}
+    </label>
+    <div class="font-size-controls">
+      <button type="button" class="font-size-decrease" aria-label="{{ 'Decrease font size'|t }}">
+        <span aria-hidden="true">−</span>
+      </button>
+      <input type="range"
+             id="font-size-slider"
+             class="font-size-slider"
+             min="50"
+             max="200"
+             value="100"
+             step="5"
+             aria-label="{{ 'Font size slider'|t }}">
+      <button type="button" class="font-size-increase" aria-label="{{ 'Increase font size'|t }}">
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+    <span class="font-size-value" id="font-size-value">100%</span>
+  </div>
+
+  {% if prayers is not empty %}
+    <div class="chaplet-prayers divine-mercy-content">
+      {% for prayer in prayers %}
+        <div class="prayer-item prayer-order-{{ loop.index }}" data-prayer-id="{{ prayer.id }}">
+          <h3 class="prayer-title">{{ prayer.label }}</h3>
+
+          <div class="prayer-text">
+            {{ prayer.body.value|raw }}
+          </div>
+
+          {% if prayer.field_latin_text.value %}
+            <div class="prayer-latin prayer-expandable" id="latin-{{ prayer.id }}" style="display: none;">
+              <span class="latin-label">{{ 'Latin:'|t }}</span>
+              {{ prayer.field_latin_text.value|raw }}
+            </div>
+            <button class="expand-latin" data-target="latin-{{ prayer.id }}" aria-expanded="false">
+              <span class="expand-icon">...</span>
+            </button>
+          {% endif %}
+
+          {% if prayer.field_has_variant.value and prayer.field_variant_text.value %}
+            <div class="prayer-variant prayer-expandable" id="variant-{{ prayer.id }}" style="display: none;">
+              <span class="variant-label">{{ 'Flame of Love variant:'|t }}</span>
+              {{ prayer.field_variant_text.value|raw }}
+            </div>
+            <button class="expand-variant" data-target="variant-{{ prayer.id }}" aria-expanded="false">
+              <span class="expand-icon">{{ '(Flame of Love)'|t }}</span>
+            </button>
+          {% endif %}
+        </div>
+
+        {# Insert reflection selector after Apostles' Creed #}
+        {% if prayer.label == "Apostles' Creed" and reflection_sets is not empty %}
+          <div class="reflection-selector-wrapper" id="reflection-selector-wrapper">
+            <div class="reflection-selector">
+              <h4>{{ 'Select Reflections for the Decades'|t }}</h4>
+              <div class="reflection-buttons">
+                <button class="reflection-btn" data-set-id="none" aria-pressed="true">
+                  {{ 'None'|t }}
+                </button>
+                {% for set in reflection_sets %}
+                  <button class="reflection-btn" data-set-id="{{ set.id }}" aria-pressed="false">
+                    {{ set.title }}
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="reflection-display" id="reflection-display" style="display: none;">
+              <div class="reflection-header">
+                <h4 class="reflection-title" id="reflection-title"></h4>
+                <div class="decade-nav">
+                  <button class="decade-prev" id="decade-prev" disabled>&laquo; {{ 'Previous'|t }}</button>
+                  <span class="decade-indicator" id="decade-indicator">{{ 'Decade 1 of 5'|t }}</span>
+                  <button class="decade-next" id="decade-next">{{ 'Next'|t }} &raquo;</button>
+                </div>
+              </div>
+              <div class="reflection-content" id="reflection-content">
+                <div class="reflection-opening-prayer">
+                  <p class="prayer-text"><strong>{{ 'Eternal Father'|t }}:</strong> {{ 'Eternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ, in atonement for our sins and those of the whole world.'|t }}</p>
+                </div>
+                <ol class="reflection-list" id="reflection-list">
+                </ol>
+                <div class="reflection-closing-prayer">
+                  <p class="prayer-text"><strong>{{ 'Leader'|t }}:</strong> {{ 'For the sake of His sorrowful Passion,'|t }}<br>
+                  <strong>{{ 'Response'|t }}:</strong> {{ 'have mercy on us and on the whole world.'|t }}</p>
+                </div>
+                <div class="reflection-repeat-note">
+                  <p><em>({{ 'Repeat 10 times'|t }})</em></p>
+                </div>
+                <div class="decade-nav decade-nav-bottom">
+                  <button class="decade-prev decade-prev-bottom" disabled>&laquo; {{ 'Previous'|t }}</button>
+                  <span class="decade-indicator decade-indicator-bottom">{{ 'Decade 1 of 5'|t }}</span>
+                  <button class="decade-next decade-next-bottom">{{ 'Next'|t }} &raquo;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="chaplet-empty">
+      <p>{{ 'No prayers have been added to the chaplet yet.'|t }}</p>
+    </div>
+  {% endif %}
+
+  <div class="chaplet-footer">
+    <p>{{ 'For the sake of His sorrowful Passion, have mercy on us and on the whole world.'|t }}</p>
+  </div>
+</div>
+</td>
+<td class="chaplet-spacer-right"></td>
+</tr>
+</table>
+
+{# Eucharist Adoration Video - Fixed position in upper right corner #}
+{% if adoration_enabled and adoration_channels is not empty %}
+  <div class="divine-mercy-eucharist-adoration position-fixed" id="eucharist-adoration">
+    <div class="adoration-header">
+      <h4 class="adoration-title">{{ 'Live Eucharistic Adoration'|t }}</h4>
+      <button type="button" class="adoration-toggle" aria-label="{{ 'Toggle adoration video'|t }}" aria-expanded="true">
+        <span class="toggle-icon">×</span>
+      </button>
+    </div>
+
+    <div class="adoration-content">
+      {% if adoration_channels|length > 1 %}
+        <div class="adoration-selector">
+          <label for="adoration-channel" class="visually-hidden">{{ 'Select chapel'|t }}</label>
+          <select id="adoration-channel" class="adoration-channel-select">
+            {% for channel in adoration_channels %}
+              <option value="{{ channel.url }}"{% if loop.first %} selected{% endif %}>
+                {{ channel.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="adoration-video">
+        <iframe id="adoration-iframe"
+                src="{{ adoration_channels[0].url }}"
+                width="300"
+                height="225"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                title="{{ 'Live Eucharistic Adoration'|t }}">
+        </iframe>
+      </div>
+    </div>
+  </div>
+{% endif %}

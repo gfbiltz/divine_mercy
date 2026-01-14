@@ -1,0 +1,80 @@
+-
+  vid: prayer_type
+  name: 'Chaplet Specific'
+  weight: 0
+  description: null
+-
+  vid: prayer_type
+  name: 'Closing Prayer'
+  weight: 0
+  description: null
+-
+  vid: prayer_type
+  name: 'Novena Prayer'
+  weight: 0
+  description: null
+-
+  vid: prayer_type
+  name: 'Opening Prayer'
+  weight: 0
+  description: null
+-
+  vid: prayer_type
+  name: 'Standard Prayer'
+  weight: 0
+  description: null
+-
+  vid: prayer_category
+  name: 'Full Prayer'
+  weight: 0
+  description: null
+-
+  vid: prayer_category
+  name: Leader
+  weight: 0
+  description: null
+-
+  vid: prayer_category
+  name: Reflection
+  weight: 0
+  description: null
+-
+  vid: prayer_category
+  name: Response
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: 'Events of the Passion'
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: 'Suffering & Medical'
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: Scriptural
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: 'Scriptural (Sorrowful)'
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: Reparation
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: 'Flame of Love'
+  weight: 0
+  description: null
+-
+  vid: reflection_type
+  name: 'For Peace'
+  weight: 0
+  description: null
